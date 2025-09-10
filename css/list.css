@@ -1,0 +1,155 @@
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Background */
+body {
+  background: linear-gradient(120deg, #667eea, #764ba2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Container */
+.todo-container {
+  background: #fff;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  width: 400px;
+  text-align: center;
+  animation: fadeIn 0.8s ease;
+}
+
+/* Animated Title */
+.title {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  background: linear-gradient(270deg, #667eea, #764ba2, #43cea2, #185a9d);
+  background-size: 600% 600%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: moveGradient 6s ease infinite;
+}
+
+/* Input Section */
+.input-section {
+  display: flex;
+  margin-bottom: 15px;
+}
+
+#taskInput {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  outline: none;
+  transition: 0.3s;
+}
+
+#taskInput:focus {
+  border-color: #764ba2;
+  box-shadow: 0 0 6px rgba(118,75,162,0.5);
+}
+
+#addBtn {
+  margin-left: 10px;
+  padding: 12px 18px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  font-size: 1rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#addBtn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(118,75,162,0.5);
+}
+
+/* Toggle Button */
+#toggleListBtn {
+  margin-top: 10px;
+  padding: 10px 15px;
+  background: #43cea2;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+#toggleListBtn:hover {
+  background: #185a9d;
+}
+
+/* Task List */
+#taskList {
+  list-style: none;
+  margin-top: 15px;
+  text-align: left;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+#taskList li {
+  background: #f7f8fa;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: slideIn 0.5s ease forwards;
+}
+
+.completed {
+  text-decoration: line-through;
+  color: gray;
+}
+
+/* Delete Button */
+.deleteBtn {
+  background: crimson;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.deleteBtn:hover {
+  background: darkred;
+}
+
+/* Hidden */
+.hidden {
+  display: none;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes moveGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
